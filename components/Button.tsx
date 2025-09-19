@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
-import { Text, TouchableOpacity, TouchableOpacityProps, View } from 'react-native';
+import { TouchableOpacity, TouchableOpacityProps, View } from 'react-native';
+import Text from './Text';
 
 type ButtonProps = {
   title: string;

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 import { EditScreenInfo } from './EditScreenInfo';
+import Text from './Text';
 
 type ScreenContentProps = {
   title: string;

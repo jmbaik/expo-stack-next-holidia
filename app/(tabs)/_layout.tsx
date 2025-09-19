@@ -1,31 +1,48 @@
-import { Link, Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 
-import { HeaderButton } from '../../components/HeaderButton';
+import { PRIMARY } from '~/core/theme/colors';
 import { TabBarIcon } from '../../components/TabBarIcon';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: 'black',
+        tabBarActiveTintColor: PRIMARY,
       }}>
       <Tabs.Screen
         name="index"
         options={{
           title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <HeaderButton />
-            </Link>
-          ),
+          tabBarIcon: ({ color }) => <TabBarIcon name="albums" color={color} />,
+          tabBarShowLabel: false,
+          headerShown: false,
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="favorite"
         options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
+          title: 'Favorite',
+          tabBarIcon: ({ color }) => <TabBarIcon name="heart" color={color} />,
+          tabBarShowLabel: false,
+          headerShown: false,
+        }}
+      />
+      <Tabs.Screen
+        name="bookings"
+        options={{
+          title: 'Bookings',
+          tabBarIcon: ({ color }) => <TabBarIcon name="calendar-clear" color={color} />,
+          tabBarShowLabel: false,
+          headerShown: false,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'profile',
+          tabBarIcon: ({ color }) => <TabBarIcon name="person" color={color} />,
+          tabBarShowLabel: false,
+          headerShown: false,
         }}
       />
     </Tabs>

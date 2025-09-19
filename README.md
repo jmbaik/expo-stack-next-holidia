@@ -1,3 +1,5 @@
+https://github.com/jmbaik/expo-stack-next-holidia.git
+
 …or create a new repository on the command line
 echo "# expo-stack-next-holidia" >> README.md
 git init

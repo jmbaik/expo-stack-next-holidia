@@ -1,23 +1,21 @@
-import { Stack } from 'expo-router';
+import { FlatList } from 'react-native';
+import Card from '~/components/Card';
+import Container from '~/components/Container';
 
-import { StyleSheet, View } from 'react-native';
-
-import { ScreenContent } from '~/components/ScreenContent';
+import Text from '~/components/Text';
+import { PROPERTIES } from '~/core/constants/data';
 
 export default function Home() {
   return (
-    <>
-      <Stack.Screen options={{ title: 'Tab One' }} />
-      <View style={styles.container}>
-        <ScreenContent path="app/(tabs)/index.tsx" title="Tab One" />
-      </View>
-    </>
+    <Container>
+      <Text variant="title">Home</Text>
+      <FlatList
+        data={PROPERTIES}
+        renderItem={({ item }) => {
+          return <Card property={item} />;
+        }}
+        keyExtractor={(item) => item.id}
+      />
+    </Container>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-  },
-});
