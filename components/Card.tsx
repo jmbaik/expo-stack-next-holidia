@@ -1,8 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BlurView } from 'expo-blur';
 import { Pressable, View } from 'react-native';
-import Image from './Image';
 import Text from './Text';
+import CarouselItem from './home/carousel-item';
 type CardProps = {
   property: Property;
 };
@@ -12,16 +12,11 @@ const Card = ({ property }: CardProps) => {
     <View className="border-b border-gray-200 px-4 py-4">
       <View className="relative">
         <View>
-          <Image
-            source={property.images[0]}
-            style={{
-              height: 320,
-            }}
-          />
+          <CarouselItem property={property} />
         </View>
         <View>
           <BlurView
-            className="absolute bottom-8 left-8 flex flex-row overflow-hidden rounded-2xl p-2"
+            className="absolute bottom-4 left-8 flex flex-row overflow-hidden rounded-2xl p-2"
             // tint="dark"
             // intensity={100}
           >
